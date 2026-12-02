@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_19_120723) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_01_142448) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -95,6 +95,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_19_120723) do
     t.boolean "blocked", default: false, null: false
     t.string "locale", default: "en", null: false
     t.string "theme", default: "light", null: false
+    t.text "salesforce_access_token"
+    t.text "salesforce_refresh_token"
+    t.string "salesforce_instance_url"
+    t.datetime "salesforce_connected_at"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
     t.index ["username"], name: "index_users_on_username", unique: true

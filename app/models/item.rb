@@ -7,8 +7,8 @@ class Item < ApplicationRecord
 
   accepts_nested_attributes_for :custom_field_values
 
-  validates :custom_id, presence: true
-  validates :custom_id, uniqueness: { scope: :inventory_id }
+  validates :custom_id, presence: true, uniqueness: { scope: :inventory_id }
+  #validates :custom_id, uniqueness: { scope: :inventory_id }
   validate :custom_id_matches_inventory_format
 
   private

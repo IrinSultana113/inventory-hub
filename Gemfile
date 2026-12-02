@@ -72,3 +72,5 @@ gem "devise", "~> 5.0"
 gem "fiddle", "~> 1.1"
 
 gem "redcarpet"
+
+gem "dotenv-rails", groups: [:development, :test]

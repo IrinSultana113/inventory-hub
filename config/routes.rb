@@ -6,7 +6,19 @@ Rails.application.routes.draw do
 
   devise_for :users
 
-  resources :users, only: [:show]
+  resources :users, only: :show do
+    get :salesforce_connect, on: :member
+  end
+
+  get "salesforce/callback", to: "salesforce#callback", as: :salesforce_callback
+
+  get "users/:id/salesforce/new",
+    to: "salesforce#new",
+    as: :new_user_salesforce
+
+  post "users/:id/salesforce",
+     to: "salesforce#create",
+     as: :user_salesforce
 
   root "home#index"
 

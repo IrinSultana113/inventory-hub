@@ -2,6 +2,8 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :validatable
 
+  encrypts :salesforce_access_token, :salesforce_refresh_token
+
   has_many :inventories, dependent: :destroy
   has_many :items, dependent: :destroy
   has_many :inventory_accesses, dependent: :destroy
