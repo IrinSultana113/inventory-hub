@@ -23,21 +23,23 @@ function activateInventoryTab() {
   if (!Tab) return
 
   const hash = window.location.hash
-
   if (!hash) return
 
-  const tabButtons = document.querySelectorAll(
-    "#inventoryTabs [data-bs-toggle='tab']"
-  )
-
-  const selectedButton = Array.from(tabButtons).find(
-    (button) => button.getAttribute("data-bs-target") === hash
+  const selectedButton = document.querySelector(
+    `#inventoryTabs [data-bs-target="${hash}"]`
   )
 
   if (selectedButton) {
-    Tab.getOrCreateInstance(selectedButton).show()
+    requestAnimationFrame(() => { Tab.getOrCreateInstance(selectedButton).show()})
+
+    const description = document.getElementById("inventory-description")
+
+    if (description) {
+      description.style.display = "none"
+    }
   }
 }
+
 
 // Hide description when any inventory tab is opened
 document.addEventListener("shown.bs.tab", function (event) {

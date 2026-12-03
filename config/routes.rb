@@ -28,6 +28,7 @@ Rails.application.routes.draw do
       patch :update_custom_id_format
       get :access
       get :user_search
+      post :generate_odoo_api_token
     end
     collection do
       delete :bulk_destroy
@@ -62,4 +63,14 @@ Rails.application.routes.draw do
   end
   get "dashboard", to: "dashboard#index"
   get "up" => "rails/health#show", as: :rails_health_check
+
+    namespace :api do
+    namespace :v1 do
+      resources :inventories, only: [] do
+        member do
+          get :aggregates
+        end
+      end
+    end
+  end
 end

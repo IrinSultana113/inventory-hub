@@ -58,6 +58,31 @@
 
   <% end %>
 
+  <hr class="my-4">
+
+  <div class="mb-3">
+    <h5>Odoo API Integration</h5>
+    <p class="text-muted">
+      Generate an API token to connect this inventory with Odoo.
+    </p>
+
+    <%= button_to "Generate API Token",
+      generate_odoo_api_token_inventory_path(@inventory),
+        method: :post,
+        class: "btn btn-primary",
+        form: { data: { turbo: false } } %>
+  </div>
+
+  <% if flash[:odoo_api_token].present? %>
+    <div class="alert alert-warning mt-3">
+      <strong>Odoo API Token</strong>
+      <p class="mb-2">
+        Copy this token now. It will not be shown again.
+      </p>
+      <code class="text-break"><%= flash[:odoo_api_token] %></code>
+    </div>
+  <% end %>
+
 <% else %>
 
   <div class="card">

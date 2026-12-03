@@ -1,11 +1,19 @@
 class InventoriesController < ApplicationController
-  before_action :authenticate_user!, only: %i[new create edit update destroy bulk_destroy custom_id_format update_custom_id_format access user_search]
-  before_action :set_inventory, only: %i[show edit update destroy custom_id_format update_custom_id_format access user_search]
-  before_action :authorize_owner!, only: %i[edit update destroy custom_id_format update_custom_id_format access user_search]
+  before_action :authenticate_user!, only: %i[new create edit update destroy bulk_destroy custom_id_format update_custom_id_format access user_search generate_odoo_api_token]
+  before_action :set_inventory, only: %i[show edit update destroy custom_id_format update_custom_id_format access user_search generate_odoo_api_token]
+  before_action :authorize_owner!, only: %i[edit update destroy custom_id_format update_custom_id_format access user_search generate_odoo_api_token]
 
 
   def index
     @inventories = Inventory.includes(:user).order(created_at: :desc)
+  end
+
+  def generate_odoo_api_token
+    flash[:odoo_api_token] = @inventory.generate_odoo_api_token!
+
+      redirect_to inventory_path(@inventory, anchor: "settings"),
+              status: :see_other,
+              notice: "New Odoo API token generated. Copy it now."
   end
 
   def show
