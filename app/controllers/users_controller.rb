@@ -33,6 +33,7 @@ class UsersController < ApplicationController
 
     session[:salesforce_oauth_state] = state
     session[:salesforce_user_id] = @user.id
+    session[:salesforce_initiator_id] = current_user.id
     session[:salesforce_code_verifier] = code_verifier
 
     auth_url = URI("https://login.salesforce.com/services/oauth2/authorize")

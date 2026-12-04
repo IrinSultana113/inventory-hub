@@ -21,6 +21,12 @@ class SalesforceController < ApplicationController
 
 
   def create
+    if params[:account_name].blank? || params[:contact_last_name].blank?
+      redirect_to new_user_salesforce_path(@user),
+                alert: "Account Name and Contact Last Name are required."
+      return
+    end
+
     unless @user.salesforce_access_token.present? &&
          @user.salesforce_instance_url.present?
       redirect_to user_path(@user),
@@ -39,7 +45,6 @@ class SalesforceController < ApplicationController
       account_data
     )
 
-    Rails.logger.error("Salesforce Account Error: HTTP #{account_response.code} - #{account_response.body}")
 
     unless account_response.is_a?(Net::HTTPSuccess)
       redirect_to new_user_salesforce_path(@user),
@@ -98,10 +103,16 @@ class SalesforceController < ApplicationController
     user = User.find_by(id: session[:salesforce_user_id])
     code_verifier = session[:salesforce_code_verifier]
     code = params[:code]
+    initiator_id = session[:salesforce_initiator_id]
 
     clear_salesforce_session
 
-    unless user && code.present? && code_verifier.present?
+    unless user &&
+        user_signed_in? &&
+        current_user.id == initiator_id &&
+        (current_user == user || current_user.admin?) &&
+        code.present? &&
+        code_verifier.present?
       redirect_to root_path, alert: "Salesforce connection failed."
       return
     end
@@ -144,6 +155,7 @@ class SalesforceController < ApplicationController
     session.delete(:salesforce_oauth_state)
     session.delete(:salesforce_user_id)
     session.delete(:salesforce_code_verifier)
+    session.delete(:salesforce_initiator_id)
   end
 
   def salesforce_request(endpoint, data)
@@ -169,7 +181,9 @@ class SalesforceController < ApplicationController
     Net::HTTP.start(
       uri.hostname,
       uri.port,
-      use_ssl: uri.scheme == "https"
+      use_ssl: uri.scheme == "https",
+      open_timeout: 10,
+      read_timeout: 30
     ) do |http|
       http.request(request)
     end
