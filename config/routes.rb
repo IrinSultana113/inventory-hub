@@ -6,6 +6,8 @@ Rails.application.routes.draw do
 
   devise_for :users
 
+  resources :support_tickets, only: %i[new create]
+
   resources :users, only: :show do
     get :salesforce_connect, on: :member
   end

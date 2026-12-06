@@ -49,6 +49,15 @@
               <%= link_to t("navigation.inventories"), inventories_path, class: "nav-link" %>
             </li>
 
+            
+            <%= link_to "Create Support Ticket",
+                new_support_ticket_path(
+                  link: request.original_url,
+                  inventory_id: (params[:id] if controller_name == "inventories" && action_name == "show")
+                ),
+              class: "nav-link" if user_signed_in? %>
+
+
             <% if user_signed_in? && current_user.admin? %>
               <li class="nav-item">
                 <%= link_to t("navigation.admin_panel"), admin_users_path, class: "nav-link" %>
