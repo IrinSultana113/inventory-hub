@@ -6,6 +6,8 @@ Rails.application.routes.draw do
 
   devise_for :users
 
+  get "/dropbox/callback", to: "dropbox#callback"
+
   resources :support_tickets, only: %i[new create]
 
   resources :users, only: :show do
